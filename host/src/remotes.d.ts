@@ -1,7 +1,9 @@
 declare module 'feed/feed' {
   import type { ComponentType } from 'react'
 
-  const Feed: ComponentType<{ user?: { email: string } | null }>
+  const Feed: ComponentType<{
+    sharedStore?: typeof import('./store/sharedSlice').sharedStore
+  }>
   export default Feed
 }
 

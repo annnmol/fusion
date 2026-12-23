@@ -14,6 +14,8 @@ export default function Users({ sharedStore }: UsersProps) {
     <main>
       <h1>Users</h1>
       <p>This is the users page.</p>
+      <p>Module origin: {new URL(import.meta.url).origin}</p>
+      {sharedStore && <p>Host origin: {window.location.origin}</p>}
       {email && <p>Signed in as {email}</p>}
       <CartControls />
     </main>
