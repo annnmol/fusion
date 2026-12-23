@@ -1,9 +1,5 @@
-function App() {
-  return (
-    <main>
-      <h1>Users</h1>
-    </main>
-  )
-}
+import UsersPage from './pages/UsersPage'
 
-export default App
+export default function App() {
+  return <UsersPage />
+}

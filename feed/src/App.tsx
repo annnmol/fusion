@@ -1,9 +1,5 @@
-function App() {
-  return (
-    <main>
-      <h1>Feed</h1>
-    </main>
-  )
-}
+import FeedPage from './pages/FeedPage'
 
-export default App
+export default function App() {
+  return <FeedPage />
+}
