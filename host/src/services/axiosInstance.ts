@@ -1,16 +1,24 @@
-import axios from 'axios'
+import axios, { type InternalAxiosRequestConfig } from 'axios'
+import { useAuthStore } from '../store/useAuthStore'
 
-type SessionToken = string | null | undefined
+const serverBaseURL: string = import.meta.env.VITE_SERVER_BASE_URL || '/api/v1'
 
-interface AxiosInstanceOptions {
-  interceptors?: boolean
-  getSessionToken?: () => SessionToken | Promise<SessionToken>
+export function getSessionToken() {
+  return useAuthStore.getState().session?.accessToken
 }
 
-export function createAxiosInstance(
-  baseURL: string,
-  { interceptors = true, getSessionToken }: AxiosInstanceOptions = {},
-) {
+function addLoginHeaders(config: InternalAxiosRequestConfig) {
+  const token = getSessionToken()
+  if (token) {
+    config.headers.set('Authorization', `Bearer ${token}`)
+  } else {
+    config.headers.delete('Authorization')
+  }
+
+  return config
+}
+
+export function createAxiosInstance(baseURL: string, interceptors = true) {
   const instance = axios.create({
     baseURL,
     headers: { Accept: 'application/json' },
@@ -18,28 +26,11 @@ export function createAxiosInstance(
 
   if (!interceptors) return instance
 
-  if (getSessionToken) {
-    instance.interceptors.request.use(async (config) => {
-      const pageURL = typeof window === 'undefined' ? undefined : window.location.href
-      const apiOrigin = new URL(baseURL, pageURL).origin
-      const requestOrigin = new URL(instance.getUri(config), pageURL).origin
-
-      if (requestOrigin !== apiOrigin) return config
-
-      const token = await getSessionToken()
-      if (token) {
-        config.headers.set('Authorization', `Bearer ${token}`)
-      } else {
-        config.headers.delete('Authorization')
-      }
-
-      return config
-    })
-  }
-
+  instance.interceptors.request.use(addLoginHeaders)
   instance.interceptors.response.use(undefined, (error: unknown) => {
     if (axios.isAxiosError(error) && error.response?.status === 401) {
-      console.warn('Unauthorized request. Please check your session.')
+      const { session, clearSession } = useAuthStore.getState()
+      if (session) clearSession()
     }
 
     throw error
@@ -47,7 +38,5 @@ export function createAxiosInstance(
 
   return instance
 }
-
-const serverBaseURL: string = import.meta.env.VITE_SERVER_BASE_URL || '/api/v1'
 
 export const baseAxios = createAxiosInstance(serverBaseURL)
