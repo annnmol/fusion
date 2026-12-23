@@ -1,9 +1,8 @@
-import Feed from '../components/Feed'
-
 export default function FeedPage() {
   return (
     <main>
-      <Feed />
+      <h1>Feed</h1>
+      <p>This is the feed page.</p>
     </main>
-  )
+  );
 }

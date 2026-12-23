@@ -1,3 +1,4 @@
+import { federation } from '@module-federation/vite'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
 import { defineConfig } from 'vite'
@@ -10,6 +11,23 @@ export default defineConfig({
   },
   plugins: [
     react(),
-    babel({ presets: [reactCompilerPreset()] })
+    babel({ presets: [reactCompilerPreset()] }),
+    federation({
+      name: 'host',
+      remotes: {
+        feed: {
+          type: 'module',
+          name: 'feed',
+          entry: 'http://localhost:3001/remoteEntry.js',
+        },
+      },
+      dts: false,
+      shared: {
+        react: { singleton: true },
+        'react/': { singleton: true },
+        'react-dom': { singleton: true },
+        'react-dom/': { singleton: true },
+      },
+    }),
   ],
 })

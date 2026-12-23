@@ -1,5 +1,5 @@
-import UsersPage from './pages/UsersPage'
+import Users from './pages/users'
 
 export default function App() {
-  return <UsersPage />
+  return <Users />
 }

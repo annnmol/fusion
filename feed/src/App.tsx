@@ -1,4 +1,4 @@
-import FeedPage from './pages/FeedPage'
+import FeedPage from './pages/feed'
 
 export default function App() {
   return <FeedPage />

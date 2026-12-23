@@ -16,6 +16,7 @@
   "devDependencies": {
     "@babel/core": "^7.29.21",
     "@eslint/js": "^10.0.1",
+    "@module-federation/vite": "^1.26.2",
     "@rolldown/plugin-babel": "^0.3.2",
     "@types/babel__core": "^7.20.5",
     "@types/node": "^26.6.12",

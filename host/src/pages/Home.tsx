@@ -1,9 +1,9 @@
-import Quotes from '../components/Quotes'
+import Quotes from '../components/quotes'
 
 export default function Home() {
   return (
     <div className="home-page">
-      {/* <h1>Home</h1> */}
+      <h1>Welcome to the Home Page</h1>
       <Quotes />
     </div>
   )

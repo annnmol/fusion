@@ -1,5 +1,5 @@
 import { RouterProvider } from 'react-router'
-import ErrorBoundary from './components/ErrorBoundary'
+import ErrorBoundary from './components/error-boundary.tsx'
 import { createDataRouter } from './dataRoutes.ts'
 
 const router = createDataRouter()

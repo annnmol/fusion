@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import { Navigate, Outlet } from 'react-router'
-import Loader from '../components/Loader'
+import Loader from './loader'
 import { selectIsSignedIn, useAuthStore } from '../store/useAuthStore'
 
 export default function PublicLayout() {
