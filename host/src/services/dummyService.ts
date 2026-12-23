@@ -28,7 +28,7 @@ class DummyService {
   async login(data: LoginCredentials) {
     const response = await this.http.post<LoginResponse>({
       url: "/auth/login",
-      data: { ...data, credentials: true },
+      data,
     });
 
     return {

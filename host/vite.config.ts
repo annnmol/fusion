@@ -20,6 +20,11 @@ export default defineConfig({
           name: 'feed',
           entry: 'http://localhost:3001/remoteEntry.js',
         },
+        users: {
+          type: 'module',
+          name: 'users',
+          entry: 'http://localhost:3002/remoteEntry.js',
+        },
       },
       dts: false,
       shared: {

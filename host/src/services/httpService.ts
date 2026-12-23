@@ -18,6 +18,7 @@ export function getHttpService(client: AxiosInstance) {
       method,
       params,
       headers,
+      withCredentials: true,
       data: data === undefined ? formData : data,
       signal,
     })
