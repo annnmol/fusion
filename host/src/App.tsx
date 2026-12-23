@@ -1,19 +1,10 @@
-import type { ReactNode } from 'react'
-import Navbar from './components/Navbar'
-// import Sidebar from './components/Sidebar'
+import { BrowserRouter } from 'react-router'
+import AppRoutes from './routes'
 
-function App({ children }: { children: ReactNode }) {
+export default function App() {
   return (
-    <div className="app-shell">
-      <Navbar />
-      <div className="app-body">
-        {/* <Sidebar /> */}
-        <main className="page-content">
-          {children}
-        </main>
-      </div>
-    </div>
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
   )
 }
-
-export default App
