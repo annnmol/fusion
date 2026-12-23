@@ -7,17 +7,19 @@ export interface HTTPFnParams {
   data?: unknown
   headers?: AxiosRequestConfig['headers']
   formData?: FormData
+  signal?: AbortSignal
 }
 
 export function getHttpService(client: AxiosInstance) {
   async function request<T>(options: HTTPFnParams): Promise<T> {
-    const { url, method = 'get', params, headers, data, formData } = options
+    const { url, method = 'get', params, headers, data, formData, signal } = options
     const response = await client.request<T>({
       url,
       method,
       params,
       headers,
       data: data === undefined ? formData : data,
+      signal,
     })
 
     return response.data

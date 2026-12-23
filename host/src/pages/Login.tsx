@@ -1,7 +1,7 @@
 import { isAxiosError } from 'axios'
 import { useState, type FormEvent } from 'react'
 import Loader from '../components/Loader'
-import { login } from '../services/authService'
+import { dummyService } from '../services/dummyService'
 import { useAuthStore } from '../store/useAuthStore'
 
 export default function Login() {
@@ -16,7 +16,7 @@ export default function Login() {
     setMessage('')
 
     try {
-      const session = await login({
+      const session = await dummyService.login({
         username: String(form.get('username')).trim(),
         password: String(form.get('password')),
       })
