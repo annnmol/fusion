@@ -1,7 +1,7 @@
 import axios, { type InternalAxiosRequestConfig } from 'axios'
 import { useAuthStore } from '../store/useAuthStore'
 
-const serverBaseURL: string = import.meta.env.VITE_SERVER_BASE_URL || '/api/v1'
+const serverBaseURL: string = import.meta.env.VITE_SERVER_BASE_URL
 
 export function getSessionToken() {
   return useAuthStore.getState().session?.accessToken

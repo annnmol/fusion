@@ -1,38 +1,49 @@
 import { federation } from '@module-federation/vite'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 
-// https://vite.dev/config/
-export default defineConfig({
-  server: {
-    port: 3000,
-    strictPort: true,
-  },
-  plugins: [
-    react(),
-    babel({ presets: [reactCompilerPreset()] }),
-    federation({
-      name: 'host',
-      remotes: {
-        feed: {
-          type: 'module',
-          name: 'feed',
-          entry: 'http://localhost:3001/remoteEntry.js',
+export default defineConfig(({ mode }) => {
+  const {
+    VITE_SERVER_BASE_URL: serverBaseURL,
+    VITE_FEED_REMOTE_URL: feedRemoteURL,
+    VITE_USERS_REMOTE_URL: usersRemoteURL,
+  } = loadEnv(mode, process.cwd())
+
+  if (!serverBaseURL || !feedRemoteURL || !usersRemoteURL) {
+    throw new Error('Set VITE_SERVER_BASE_URL, VITE_FEED_REMOTE_URL, and VITE_USERS_REMOTE_URL for Host.')
+  }
+
+  return {
+    server: {
+      port: 3000,
+      strictPort: true,
+    },
+    plugins: [
+      react(),
+      babel({ presets: [reactCompilerPreset()] }),
+      federation({
+        name: 'host',
+        remotes: {
+          feed: {
+            type: 'module',
+            name: 'feed',
+            entry: feedRemoteURL,
+          },
+          users: {
+            type: 'module',
+            name: 'users',
+            entry: usersRemoteURL,
+          },
         },
-        users: {
-          type: 'module',
-          name: 'users',
-          entry: 'http://localhost:3002/remoteEntry.js',
+        dts: false,
+        shared: {
+          react: { singleton: true },
+          'react/': { singleton: true },
+          'react-dom': { singleton: true },
+          'react-dom/': { singleton: true },
         },
-      },
-      dts: false,
-      shared: {
-        react: { singleton: true },
-        'react/': { singleton: true },
-        'react-dom': { singleton: true },
-        'react-dom/': { singleton: true },
-      },
-    }),
-  ],
+      }),
+    ],
+  }
 })

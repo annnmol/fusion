@@ -1,13 +1,13 @@
 import { federation } from '@module-federation/vite'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   server: {
     port: 3001,
-    origin: 'http://localhost:3001',
+    origin: loadEnv(mode, process.cwd()).VITE_APP_ORIGIN,
     strictPort: true,
   },
   plugins: [
@@ -28,4 +28,4 @@ export default defineConfig({
       },
     }),
   ],
-})
+}))
