@@ -1,0 +1,149 @@
+.fusion-feed {
+  --feed-accent: #3547c7;
+  --feed-muted: #536078;
+  --feed-line: #dfe4ee;
+}
+
+.feed-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 0.8rem;
+  margin-bottom: 1.35rem;
+}
+
+.feed-header h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.feed-header p {
+  margin-top: 0.5rem;
+  color: var(--feed-muted);
+}
+
+.fusion-feed button {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--feed-accent);
+  border-radius: 0.55rem;
+  background: var(--feed-accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.fusion-feed button:hover {
+  background: #2837a7;
+}
+
+.fusion-feed :focus-visible {
+  outline: 2px solid var(--feed-accent);
+  outline-offset: 3px;
+}
+
+.feed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 0.9rem;
+  list-style: none;
+}
+
+.feed-card,
+.feed-status {
+  padding: clamp(1rem, 3vw, 1.45rem);
+  border: 1px solid var(--feed-line);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.feed-card article {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  height: 100%;
+}
+
+.feed-card h2 {
+  font-size: 1.18rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.feed-card p,
+.feed-status {
+  color: var(--feed-muted);
+}
+
+.feed-card article:has(.feed-story[open]) .feed-excerpt {
+  display: none;
+}
+
+.feed-story summary {
+  width: fit-content;
+  color: var(--feed-accent);
+  font-size: 0.875rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.feed-story p {
+  margin-top: 0.5rem;
+}
+
+.feed-card footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  color: var(--feed-muted);
+  font-size: 0.8rem;
+}
+
+.feed-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  list-style: none;
+}
+
+.feed-tags li {
+  padding: 0.15rem 0.55rem;
+  border-radius: 10rem;
+  background: #edf0ff;
+  color: #3744a7;
+}
+
+.feed-status button {
+  margin-top: 0.65rem;
+}
+
+.feed-runtime {
+  margin-top: 1.5rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--feed-line);
+  color: var(--feed-muted);
+  font-size: 0.875rem;
+}
+
+.feed-runtime summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.feed-runtime dl {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 0.65rem;
+}
+
+.feed-runtime dd {
+  margin-bottom: 0.35rem;
+  font-family: ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}

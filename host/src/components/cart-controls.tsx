@@ -5,14 +5,17 @@ export default function CartControls() {
   const count = useSyncExternalStore(sharedStore.subscribe, () => sharedStore.getState().cartCount)
 
   return (
-    <section aria-label="Cart">
-      <p aria-live="polite">Cart count: {count}</p>
+    <section className="home-cart" aria-labelledby="cart-heading">
+      <div className="cart-summary">
+        <h2 id="cart-heading">Shared cart</h2>
+        <p className="cart-count" aria-live="polite"><strong>{count}</strong> {count === 1 ? 'item' : 'items'}</p>
+      </div>
       <div className="cart-actions">
-        <button type="button" onClick={() => sharedStore.getState().addToCart()}>
-          Add to cart
-        </button>
         <button type="button" disabled={count === 0} onClick={() => sharedStore.getState().removeFromCart()}>
-          Remove from cart
+          <span aria-hidden="true">−</span> Remove
+        </button>
+        <button type="button" className="cart-add" onClick={() => sharedStore.getState().addToCart()}>
+          <span aria-hidden="true">+</span> Add item
         </button>
       </div>
     </section>

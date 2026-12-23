@@ -10,7 +10,8 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <Link className="wordmark" to="/">
-        Host
+        <span className="brand-mark" aria-hidden="true">F</span>
+        Fusion
       </Link>
       <nav className="navbar-links" aria-label="Primary">
         <NavLink className="nav-link" to="/" end>

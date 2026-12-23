@@ -34,8 +34,9 @@ export default function Login() {
   return (
     <>
       <header className="auth-heading">
-        <p className="wordmark">Host</p>
-        <h1>Log in</h1>
+        <p className="wordmark"><span className="brand-mark" aria-hidden="true">F</span> Fusion</p>
+        <h1>Log in to Fusion</h1>
+        <p>Use the prefilled demo account to explore the workspace.</p>
       </header>
       <form className="auth-form" onSubmit={handleSubmit}>
         <label>

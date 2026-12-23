@@ -5,15 +5,14 @@
 }
 
 body {
-  min-height: 100vh;
-  background: #fff;
-  color: #171717;
-  font-family: system-ui, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  background: #f5f6fa;
+  color: #1e2638;
+  font: 1rem / 1.55 system-ui, sans-serif;
 }
 
-h1 {
-  font-size: 2rem;
+.standalone-page {
+  width: 100%;
+  max-width: 73rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 3.5vw, 2.75rem) clamp(1rem, 3vw, 1.5rem);
 }

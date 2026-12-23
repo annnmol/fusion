@@ -1,5 +1,9 @@
 import Users from './pages/users'
 
 export default function App() {
-  return <Users />
+  return (
+    <main className="standalone-page">
+      <Users />
+    </main>
+  )
 }

@@ -1,0 +1,243 @@
+.fusion-users {
+  --users-accent: #3547c7;
+  --users-muted: #536078;
+  --users-line: #dfe4ee;
+}
+
+.users-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.users-header h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.users-header > div > p {
+  margin-top: 0.5rem;
+  color: var(--users-muted);
+}
+
+.users-status,
+.users-card {
+  padding: 1.1rem;
+  border: 1px solid var(--users-line);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.users-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.users-filter p,
+.users-card p,
+.users-status {
+  color: var(--users-muted);
+}
+
+.fusion-users button {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--users-line);
+  border-radius: 0.55rem;
+  background: #fff;
+  color: #1e2638;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.fusion-users button:enabled:hover {
+  border-color: var(--users-accent);
+  color: var(--users-accent);
+}
+
+.fusion-users button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.fusion-users :focus-visible {
+  outline: 2px solid var(--users-accent);
+  outline-offset: 3px;
+}
+
+.users-cart {
+  width: min(100%, 21rem);
+  overflow: hidden;
+  border: 1px solid #d6def4;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0.35rem 1rem #273c7810;
+}
+
+.users-cart-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.9rem;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(110deg, #f4f6ff, #e8edff);
+}
+
+.users-cart-summary h2 {
+  font-size: 1rem;
+}
+
+.users-cart-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  color: var(--users-muted);
+  font-size: 0.875rem;
+}
+
+.users-cart-count strong {
+  color: #253581;
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.users-cart-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border-top: 1px solid #d6def4;
+}
+
+.users-cart-actions button {
+  padding: 0.35rem 0.55rem;
+  font-size: 0.875rem;
+}
+
+.users-cart-actions button span {
+  margin-right: 0.2rem;
+}
+
+.users-cart-actions .users-cart-add {
+  border-color: var(--users-accent);
+  background: var(--users-accent);
+  color: #fff;
+}
+
+.users-cart-actions button.users-cart-add:hover {
+  border-color: #2939a7;
+  background: #2939a7;
+  color: #fff;
+}
+
+.users-filter label {
+  display: grid;
+  gap: 0.3rem;
+  width: min(100%, 23rem);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.users-filter input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #bcc6da;
+  border-radius: 0.55rem;
+  background: #fff;
+  color: #1e2638;
+  font: inherit;
+}
+
+.users-filter p {
+  align-self: end;
+  font-size: 0.875rem;
+}
+
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 0.8rem;
+  list-style: none;
+}
+
+.users-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.8rem;
+}
+
+.users-avatar {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.7rem;
+  background: #edf0ff;
+  color: var(--users-accent);
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.users-card h2 {
+  font-size: 1rem;
+  letter-spacing: -0.015em;
+}
+
+.users-card p {
+  font-size: 0.86rem;
+}
+
+.users-email {
+  margin-top: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.users-card small {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.35rem;
+  background: #edf0ff;
+  color: var(--users-accent);
+  vertical-align: 0.1em;
+}
+
+.users-status button {
+  margin-top: 0.65rem;
+}
+
+.users-runtime {
+  margin-top: 1.5rem;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--users-line);
+  color: var(--users-muted);
+  font-size: 0.875rem;
+}
+
+.users-runtime summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.users-runtime dl {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 0.65rem;
+}
+
+.users-runtime dd {
+  margin-bottom: 0.35rem;
+  font-family: ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}

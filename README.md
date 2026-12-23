@@ -1,54 +1,41 @@
 # Fusion
 
-Fusion is a React microfrontend demo with three independently built Vite apps. Host loads Feed and Users at runtime through Module Federation. The apps share React and React DOM as singletons.
+Fusion is a distributed microfrontend built with React, Vite, and Module Federation. 
 
-| App | Local URL | Role |
-| --- | --- | --- |
-| Host | [localhost:3000](http://localhost:3000) | Routes, DummyJSON login, quotes, and shared Zustand state |
-| Feed | [localhost:3001](http://localhost:3001) | Federated Feed page |
-| Users | [localhost:3002](http://localhost:3002) | Federated Users page and cart controls |
+A Host shell loads two independently built apps, Feed and Users, and provides centralized authentication and shared state.
 
-Host owns the signed-in profile and cart count. Feed and Users connect to the same Zustand store when Host mounts them. In Feed, **View user** sends a browser event that Host handles by opening Users.
+## Architecture
 
-## Run locally
+```mermaid
+flowchart LR
+    Store["Shared Zustand state"]
+    Host["Host app<br/>localhost:3000"]
+    Feed["Feed app<br/>localhost:3001"]
+    Users["Users app<br/>localhost:3002"]
 
-Install Node.js 24 and Bun. From the repository root, copy the examples for any missing environment files.
-
-```sh
-cp -n host/.env.example host/.env
-cp -n feed/.env.example feed/.env
-cp -n users/.env.example users/.env
+    Store <-->|Owns and updates| Host
+    Store <-->|Read state and call actions| Feed
+    Store <-->|Read state and call actions| Users
+    Host <-.->|Send and receive events| Feed
+    Host <-.->|Send and receive events| Users
 ```
 
-Run one block per terminal from the repository root.
+Host, Feed, and Users are built and hosted independently. The ports show their local origins.
 
-```sh
-cd feed
-bun install --frozen-lockfile
-bun run dev
-```
+### Load apps at runtime
 
-```sh
-cd users
-bun install --frozen-lockfile
-bun run dev
-```
+Module Federation lets Host load each remote when its route is opened. Each app has its own build.
 
-```sh
-cd host
-bun install --frozen-lockfile
-bun run dev
-```
+They are not bundled together at build time, so each app can be deployed independently.
 
-Open [Host](http://localhost:3000) and log in with the prefilled DummyJSON demo credentials. Open Feed and click **View user** to test the event. Change the cart count in Users and return to Home to see the same value. The standalone remote pages show their own module origins.
+### Share one copy of React
 
-## Environment variables
+React and React DOM are configured as singletons so Host and both remotes use the same React runtime when rendered together.
 
-| App | Variable | Value |
-| --- | --- | --- |
-| Host | `VITE_SERVER_BASE_URL` | DummyJSON API base URL |
-| Host | `VITE_FEED_REMOTE_URL` | Full URL to Feed's `remoteEntry.js` |
-| Host | `VITE_USERS_REMOTE_URL` | Full URL to Users' `remoteEntry.js` |
-| Feed and Users | `VITE_APP_ORIGIN` | Each app's development server origin |
+### Keep auth and state in one place
 
-The `.env.example` files contain local values. After changing the URLs, restart the affected dev server or rebuild the app.
+Host owns the session and guards routes. The remotes read shared app state, the signed-in user’s email, and the access token from Zustand. Each remote sends its own authenticated requests.
+
+### Communicate through events
+
+Host and the remotes can publish and subscribe to browser events. In the current flow, Feed emits a `CustomEvent` and Host handles navigation.

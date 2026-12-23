@@ -3,6 +3,7 @@ import { create } from 'zustand';
 
 interface SharedState {
   readonly user: { readonly email: string } | null;
+  readonly accessToken: string | null;
   readonly cartCount: number;
   addToCart: () => void;
   removeFromCart: () => void;

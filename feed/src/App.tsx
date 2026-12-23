@@ -1,5 +1,9 @@
 import FeedPage from './pages/feed'
 
 export default function App() {
-  return <FeedPage />
+  return (
+    <main className="standalone-page">
+      <FeedPage />
+    </main>
+  )
 }

@@ -8,7 +8,7 @@ export function useQuotesData() {
   useEffect(() => {
     const controller = new AbortController()
 
-    dummyService.getQuotes(5, controller.signal)
+    dummyService.getQuotes(3, controller.signal)
       .then((quotes) => {
         if (!controller.signal.aborted) setQuotes(quotes)
       })
