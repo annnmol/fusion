@@ -126,9 +126,9 @@ body {
   border-radius: 0.75rem;
 }
 
-.auth-panel a {
-  color: inherit;
-  font-weight: 600;
+.auth-heading {
+  display: grid;
+  gap: 0.375rem;
 }
 
 .auth-form,
@@ -161,6 +161,73 @@ body {
   border: 1px solid #171717;
   background: #171717;
   color: #fff;
+  cursor: pointer;
+}
+
+.auth-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.auth-error {
+  color: #b91c1c;
+}
+
+.loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 8rem;
+  color: #525252;
+}
+
+.loader-inline {
+  display: inline-flex;
+  min-height: 0;
+  color: inherit;
+  vertical-align: middle;
+}
+
+.loader-spinner {
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-right-color: currentColor;
+  border-radius: 50%;
+  animation: loader-spin 0.8s linear infinite;
+}
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-spinner {
+    animation: none;
+  }
+}
+
+.error-fallback {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  min-height: 100vh;
+  padding: 1rem;
+  text-align: center;
+}
+
+.error-fallback button {
+  padding: 0.625rem 0.75rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: #171717;
+  color: #fff;
+  font: inherit;
   cursor: pointer;
 }
 

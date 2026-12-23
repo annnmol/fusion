@@ -1,10 +1,13 @@
-import { BrowserRouter } from 'react-router'
-import AppRoutes from './routes'
+import { RouterProvider } from 'react-router'
+import ErrorBoundary from './components/ErrorBoundary'
+import { createDataRouter } from './dataRoutes.ts'
+
+const router = createDataRouter()
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AppRoutes />
-    </BrowserRouter>
+    <ErrorBoundary>
+      <RouterProvider router={router} />
+    </ErrorBoundary>
   )
 }

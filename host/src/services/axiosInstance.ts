@@ -48,6 +48,6 @@ export function createAxiosInstance(
   return instance
 }
 
-const serverBaseURL: string = import.meta.env.VITE_SERVER_BASE_URL ?? ''
+const serverBaseURL: string = import.meta.env.VITE_SERVER_BASE_URL || '/api/v1'
 
-export const baseAxios = createAxiosInstance(`${serverBaseURL.replace(/\/+$/, '')}/api/v1`)
+export const baseAxios = createAxiosInstance(serverBaseURL)

@@ -1,16 +1,11 @@
-import { Link, NavLink, useNavigate } from 'react-router'
+import { Link, NavLink } from 'react-router'
 import { useAuthStore } from '../store/useAuthStore'
 
 export default function Navbar() {
-  const navigate = useNavigate()
-  const user = useAuthStore((state) => state.user)
+  const user = useAuthStore((state) => state.session?.user)
   const clearSession = useAuthStore((state) => state.clearSession)
-  const displayName = user?.name || user?.email || 'Guest'
-
-  function handleLogout() {
-    clearSession()
-    return navigate('/login', { replace: true })
-  }
+  const fullName = [user?.firstName, user?.lastName].filter(Boolean).join(' ')
+  const displayName = fullName || user?.name || user?.username || user?.email || 'Guest'
 
   return (
     <header className="navbar">
@@ -30,7 +25,7 @@ export default function Navbar() {
       </nav>
       <div className="navbar-account">
         <span className="navbar-user" title={displayName}>{displayName}</span>
-        <button className="logout-button" type="button" onClick={handleLogout}>
+        <button className="logout-button" type="button" onClick={clearSession}>
           Log out
         </button>
       </div>
