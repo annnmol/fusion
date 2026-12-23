@@ -8,6 +8,8 @@ declare module 'feed/feed' {
 declare module 'users/users' {
   import type { ComponentType } from 'react'
 
-  const Users: ComponentType<{ user?: { email: string } | null }>
+  const Users: ComponentType<{
+    sharedStore?: typeof import('./store/sharedSlice').sharedStore
+  }>
   export default Users
 }

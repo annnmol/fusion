@@ -1,10 +1,21 @@
-export default function Users({ user = null }: { user?: { email: string } | null }) {
-  console.log('Users page rendered with user:', user);
+import CartControls from "../components/cart-controls";
+import { useConnectSharedStore } from "../hooks/useConnectSharedStore";
+import { useSharedState, type SharedStore } from "../store/useSharedStore";
+
+interface UsersProps {
+  sharedStore?: SharedStore;
+}
+
+export default function Users({ sharedStore }: UsersProps) {
+  useConnectSharedStore(sharedStore);
+  const email = useSharedState((state) => state.user?.email);
+
   return (
     <main>
       <h1>Users</h1>
       <p>This is the users page.</p>
-      {user && <p>Signed in as {user.email}</p>}
+      {email && <p>Signed in as {email}</p>}
+      <CartControls />
     </main>
   );
 }

@@ -3,6 +3,7 @@ import { createBrowserRouter, type RouteObject } from 'react-router'
 import { ErrorFallback } from './components/error-boundary'
 import PrivateLayout from './components/private-layout'
 import PublicLayout from './components/public-layout'
+import { sharedStore } from './store/sharedSlice'
 import { useAuthStore } from './store/useAuthStore'
 
 
@@ -13,7 +14,7 @@ const Login = lazy(() => import('./pages/login'))
 
 //remote runtime imports
 const FeedRemote = lazy(() => import('feed/feed'))
-const Users = lazy(() => import('users/users'))
+const UsersRemote = lazy(() => import('users/users'))
 
 
 
@@ -21,6 +22,10 @@ function Feed() {
   const email = useAuthStore((state) => state.session?.user?.email)
 
   return createElement(FeedRemote, { user: email ? { email } : null })
+}
+
+function Users() {
+  return createElement(UsersRemote, { sharedStore })
 }
 
 export const dataRoutes = [
